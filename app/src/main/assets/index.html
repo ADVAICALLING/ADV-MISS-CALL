@@ -95,7 +95,7 @@ label{color:#8fa3bf;font-weight:bold;font-size:12px;letter-spacing:.8px}
 <div class="card"><label>APNA MOBILE NUMBER</label><input id="myMobile" placeholder="10 digit mobile number">
 <label>LICENCE KEY</label><input id="myKey" placeholder="ADV-XXXX-XXXX-XXXX">
 <button class="big" style="margin-top:4px" onclick="checkLic()">🔑 LICENCE CHECK KARO</button>
-<p class="muted" id="licMsg"></p>
+<p class="muted" id="licMsg"></p><p class="muted">Is mobile ka Device Code: <b style="color:#7dd3fc" id="devCode">...</b></p><button class="big" style="background:linear-gradient(90deg,#25D366,#128C7E)" onclick="sendDevice()">💬 Device Code WhatsApp Par Bhejo</button>
 <p class="muted">Licence ke liye call karo: <b style="color:#fff">9131743901</b><br>ADV SUPER FAST ADVERTISEMENT COMPANY</p></div></div>
 
 <div id="help" class="page"><div class="title">Help</div><div class="tag">Dikkat ho to yaha se sampark karo</div>
@@ -140,9 +140,10 @@ function onProgress(n,msg,d){done=d;upd();if(msg.startsWith('Fail'))failed.push(
 live.innerHTML=line+'<br>'+(live.innerText.includes('Abhi')?'':live.innerHTML);live2.innerHTML=live.innerHTML}
 function checkLic(){licMsg.innerText='Check ho raha hai...';localStorage.setItem('myMobile',myMobile.value);localStorage.setItem('myKey',myKey.value);
 Android.checkLicence(myKey.value.trim(),myMobile.value.trim())}
+let myDevice='';function onDevice(c){myDevice=c;devCode.innerText=c}function sendDevice(){let t='ADV Miss Call Device Lock%0AMobile: '+myMobile.value+'%0ALicence: '+myKey.value+'%0ADevice Code: '+myDevice;Android.openUrl('https://wa.me/919131743901?text='+t)}
 function onLicence(ok,msg){licMsg.innerText=msg;localStorage.setItem('licOk',ok?'1':'0');
 licPill.innerText=ok?'● '+msg:'● Licence Band / Check Karo';if(ok)go('home')}
 myMobile.value=localStorage.getItem('myMobile')||'';myKey.value=localStorage.getItem('myKey')||'';
 document.getElementById('nums').value=localStorage.getItem('saved')||'';
-if(localStorage.getItem('licOk')=='1')licPill.innerText='● Licence Active';upd();setTimeout(()=>splash.style.display='none',1800);Android.getSims();
+if(localStorage.getItem('licOk')=='1')licPill.innerText='● Licence Active';upd();setTimeout(()=>splash.style.display='none',1800);Android.getSims();Android.getDeviceCode();
 </script></body></html>

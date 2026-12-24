@@ -1,3 +1,4 @@
-CUSTOMER FINAL V1 - SAVE UI
-GitHub Customer repository > Add file > Upload files > zip extract karke saari file upload > Commit changes > Actions > Build APK > Run workflow > hara tick par APK download > purana app delete karke install, saari permission Allow.
-Logo mobile screen + install time + app andar dikhega. SIM 1/SIM 2/dono bari-bari, Sare Number Delete, Licence Admin se band-chalu.
+CUSTOMER FINAL - ADV MISS CALL
+Device Lock: Licence screen par Device Code dikhega. Customer wo code WhatsApp button se company ko bhejega. Admin me us customer par Device Lock dabakar code dalne ke baad hi licence usi mobile me chalegi. Dusre mobile me nahi chalegi.
+GitHub Customer repository me zip extract karke saari file root par upload > Commit > Actions > Build APK > APK download.
+Customer repository me ADMIN_TOKEN secret bilkul mat dalo.

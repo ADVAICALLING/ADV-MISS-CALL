@@ -50,6 +50,10 @@ public class MainActivity extends Activity{
       Thread.sleep(Math.max(1,gap)*1000L);
      }catch(Exception e){done++;js("onProgress('"+n+"','Fail: "+e.getMessage()+"',"+done+")");}}
     running=false;toast("Ho gaya, total "+done+" miss call");}).start();}
+  String deviceCode(){try{String id=android.provider.Settings.Secure.getString(getContentResolver(),android.provider.Settings.Secure.ANDROID_ID);
+ java.security.MessageDigest md=java.security.MessageDigest.getInstance("SHA-256");byte[] x=md.digest(("ADV"+id).getBytes("UTF-8"));
+ StringBuilder s=new StringBuilder();for(int i=0;i<6;i++)s.append(String.format("%02X",x[i]));return s.toString();}catch(Exception e){return "UNKNOWN";}}
+  @JavascriptInterface public void getDeviceCode(){js("onDevice('"+deviceCode()+"')");}
   @JavascriptInterface public void checkLicence(String key,String mobile){
    new Thread(()->{try{
     HttpURLConnection c=(HttpURLConnection)new URL("https://api.github.com/gists/"+Config.GIST_ID).openConnection();
@@ -63,7 +67,10 @@ public class MainActivity extends Activity{
      String om=new String(android.util.Base64.decode(o.optString("mobile"),0));
      if(o.optString("key").equalsIgnoreCase(key)&&om.equals(m)){found=true;
       long din=(o.optLong("expiry")-System.currentTimeMillis())/86400000L;
-      if(!o.optString("status").equals("ACTIVE"))js("onLicence(false,'Licence band hai. Company ko call karo 9131743901')");
+      String dev=o.optString("device");
+      if(dev.isEmpty())js("onLicence(false,'Device Lock baki hai. Neeche wala Device Code WhatsApp par company ko bhejo, phir dobara check karo')");
+      else if(!dev.equalsIgnoreCase(deviceCode()))js("onLicence(false,'Ye licence dusre mobile me chalu hai. Is mobile me nahi chalegi. Company ko call karo 9131743901')");
+      else if(!o.optString("status").equals("ACTIVE"))js("onLicence(false,'Licence band hai. Company ko call karo 9131743901')");
       else if(din<0)js("onLicence(false,'Licence expire ho gaya. Renew ke liye call karo 9131743901')");
       else js("onLicence(true,'Licence active hai, "+din+" din bache, roz limit "+o.optInt("limit")+"')");
       break;}}
