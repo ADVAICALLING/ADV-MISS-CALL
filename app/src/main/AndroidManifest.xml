@@ -5,7 +5,7 @@
  <uses-permission android:name="android.permission.READ_CONTACTS"/>
  <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS"/>
  <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
- <application android:label="ADV BULK MISS CALL" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+ <application android:label="ADV MISS CALL" android:icon="@mipmap/ic_launcher" android:theme="@android:style/Theme.Material.Light.NoActionBar">
   <activity android:name=".MainActivity" android:exported="true">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>

@@ -28,23 +28,24 @@ label{color:#8fa3bf;font-weight:bold;font-size:12px;letter-spacing:.8px}
 .pick .e{width:52px;height:52px;border-radius:50%;background:#ffffff1c;display:flex;align-items:center;justify-content:center;font-size:25px;margin-bottom:10px}
 .pick.sel{background:linear-gradient(160deg,#9333ea,#db2777)}
 .bdg{display:inline-block;border-radius:18px;padding:8px 12px;margin:3px;font-weight:bold;font-size:13px}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#081426f2;display:grid;grid-template-columns:repeat(3,1fr);padding:10px 8px 14px;text-align:center;color:#7d90ad;font-weight:bold;font-size:13px;border-top:1px solid #1b2f4f}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#081426f2;display:grid;grid-template-columns:repeat(5,1fr);padding:10px 8px 14px;text-align:center;color:#7d90ad;font-weight:bold;font-size:13px;border-top:1px solid #1b2f4f}
 .nav div{padding:7px 2px;border-radius:26px}.nav span{display:block;font-size:23px;margin-bottom:2px}
 .nav .on{color:#34d399}.nav .on span{background:linear-gradient(90deg,#2563eb,#10b981);color:#fff;border-radius:26px;padding:5px 0;margin:0 14px 4px}
 .page{display:none}.page.on{display:block}.title{font-size:34px;font-weight:900;margin:22px 0 4px}
 .switch{float:right;width:60px;height:34px;border-radius:20px;background:#10b981;position:relative}.switch:after{content:'';position:absolute;right:4px;top:4px;width:26px;height:26px;background:#fff;border-radius:50%}
 </style></head><body>
-<div class="head"><div class="logo">📞</div><div><h1>ADV BULK MISS CALL</h1><div class="sub">ADV SUPER FAST ADVERTISEMENT COMPANY</div></div>
+<div id="splash" style="position:fixed;inset:0;background:linear-gradient(180deg,#0a1e3d,#060d1a);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="logo" style="width:120px;height:120px;font-size:34px;font-weight:900">ADV</div><div style="font-size:26px;font-weight:900;margin-top:16px">ADV MISS CALL</div><div class="sub">ADV SUPER FAST ADVERTISEMENT COMPANY</div></div>
+<div class="head"><div class="logo" style="font-size:17px;font-weight:900">ADV</div><div><h1>ADV BULK MISS CALL</h1><div class="sub">ADV SUPER FAST ADVERTISEMENT COMPANY</div></div>
 <div class="ic"><div>⚙️</div><div>🔔<i class="dot"></i></div></div></div>
 
 <div id="home" class="page on">
 <div class="namaste">Namaste 🙏</div><div class="tag">Aaj ka campaign ek tap me chalao</div>
-<div class="pill">● App Taiyaar Hai, Bina Licence</div>
+<div class="pill" id="licPill">● Licence Check Karo</div>
 <div class="grid4">
 <div class="tile" onclick="Android.pickContacts()"><div class="e" style="background:linear-gradient(135deg,#a855f7,#ec4899)">👥</div>Contacts</div>
 <div class="tile" onclick="go('campaign')"><div class="e" style="background:linear-gradient(135deg,#f59e0b,#f97316)">📣</div>Campaign</div>
 <div class="tile" onclick="go('report')"><div class="e" style="background:linear-gradient(135deg,#2563eb,#06b6d4)">📊</div>Report</div>
-<div class="tile" onclick="Android.shareText(report.join('\n')||'Koi report nahi')"><div class="e" style="background:linear-gradient(135deg,#10b981,#22c55e)">⬇</div>Backup</div></div>
+<div class="tile" onclick="go('licence')"><div class="e" style="background:linear-gradient(135deg,#10b981,#22c55e)">🔑</div>Licence</div></div>
 <div class="grid4">
 <div class="stat"><div class="e">👥</div><b id="stTotal">0</b><span>TOTAL</span></div>
 <div class="stat"><div class="e">✅</div><b id="stDone">0</b><span>DONE</span></div>
@@ -69,13 +70,19 @@ label{color:#8fa3bf;font-weight:bold;font-size:12px;letter-spacing:.8px}
 <input type="file" id="file" accept=".csv,.txt" style="display:none">
 <button class="purple" style="margin-top:16px;padding:19px" onclick="Android.pickContacts()">👤+ Contacts Se Number Lo</button>
 <div class="card"><label>CAMPAIGN KA NAAM</label><input id="campName" value="Diwali Offer" oninput="upd()">
-<label>NUMBER PASTE KARO (EK LINE ME EK NUMBER)</label><textarea id="nums" rows="7" placeholder="9876543210" oninput="upd()"></textarea><div id="pills"></div></div>
+<label>NUMBER PASTE KARO (EK LINE ME EK NUMBER)</label><textarea id="nums" rows="7" placeholder="9876543210" oninput="upd()"></textarea><div id="pills"></div>
+<button onclick="clearNums()" style="background:linear-gradient(90deg,#ef4444,#dc2626);border:0;margin-top:6px">🗑 Sare Number Delete Karo</button>
+<label style="display:block;margin-top:14px">NUMBER SEARCH KARO</label><input id="search" placeholder="Number likho, hai ya nahi dekho" oninput="searchNum()"><p class="muted" id="searchMsg"></p></div>
 <div class="two"><button onclick="dedupe()" style="color:#fbbf24">✨ Duplicate Saaf</button><button class="blue" onclick="saveList()">💾 List Save</button>
-<button onclick="loadList()">📋 Saved List</button><button onclick="blacklist()">🚫 Blacklist</button></div>
+<button onclick="loadList()">📋 Saved List</button><button onclick="blacklist()">🚫 Blacklist</button><button onclick="copyCamp()">📑 Campaign Copy</button><button onclick="retryFailed()">↻ Failed Dobara Try</button></div>
 <div class="card"><b style="font-size:19px">Call Setting</b><div class="three" style="text-align:center">
 <div><label>RING SEC</label><input id="ring" type="number" value="5" oninput="upd()"></div>
 <div><label>GAP SEC</label><input id="gap" type="number" value="3" oninput="upd()"></div>
 <div><label>DAILY LIMIT</label><input id="limit" type="number" value="500" oninput="upd()"></div></div>
+<label>kis SIM SE CALL KARNI HAI? SIM PAR CLICK KARO</label>
+<div class="two"><button id="sim1" class="blue" onclick="toggleSim(1)">📶 SIM 1</button><button id="sim2" onclick="toggleSim(2)">📶 SIM 2</button></div>
+<p class="muted" id="simMsg">Ek SIM select hai: saari call SIM 1 se jayegi</p>
+<div class="two"><div><label>SIM 1 LIMIT</label><input id="lim1" type="number" value="300"></div><div><label>SIM 2 LIMIT</label><input id="lim2" type="number" value="300"></div></div>
 <p><b>🛡 Safety Mode</b><span class="switch"></span><br><span class="muted">SIM block se bachne ke liye slow call</span></p>
 <p><b>🌙 Raat 9 baje ke baad call band</b><span class="switch"></span><br><span class="muted">9 PM ke baad auto ruk jayega</span></p></div>
 <button class="big" onclick="go('home')">▶ Home Par Jaake START Karo</button></div>
@@ -84,21 +91,40 @@ label{color:#8fa3bf;font-weight:bold;font-size:12px;letter-spacing:.8px}
 <div class="card"><b>Live Activity</b><div id="live2" class="muted" style="margin-top:10px">Abhi koi call nahi hui</div></div>
 <button class="purple" style="margin-top:16px;padding:19px" onclick="Android.shareText(report.join('\\n')||'Koi report nahi')">⬇ Report Download / Share</button></div>
 
+<div id="licence" class="page"><div class="title">Licence</div><div class="tag">Apni licence key dalo</div>
+<div class="card"><label>APNA MOBILE NUMBER</label><input id="myMobile" placeholder="10 digit mobile number">
+<label>LICENCE KEY</label><input id="myKey" placeholder="ADV-XXXX-XXXX-XXXX">
+<button class="big" style="margin-top:4px" onclick="checkLic()">🔑 LICENCE CHECK KARO</button>
+<p class="muted" id="licMsg"></p>
+<p class="muted">Licence ke liye call karo: <b style="color:#fff">9131743901</b><br>ADV SUPER FAST ADVERTISEMENT COMPANY</p></div></div>
+
+<div id="help" class="page"><div class="title">Help</div><div class="tag">Dikkat ho to yaha se sampark karo</div>
+<button class="big" onclick="Android.openUrl('tel:9131743901')">📞 Call Karo 9131743901</button>
+<button class="big" style="background:linear-gradient(90deg,#25D366,#128C7E)" onclick="Android.openUrl('https://wa.me/919131743901')">💬 WhatsApp Karo</button>
+<div class="card"><b>Kaise Chalaye?</b><p class="muted">1. Campaign me number dalo<br>2. SIM chuno<br>3. Home par START dabao<br>4. Report me callback dekho, WhatsApp button se offer bhejo</p></div></div>
 <div class="nav"><div class="on" onclick="go('home',this)"><span>🏠</span>Home</div>
 <div onclick="go('campaign',this)"><span>📣</span>Campaign</div>
 <div onclick="go('report',this)"><span>📊</span>Report</div>
-</div>
+<div onclick="go('licence',this)"><span>🔑</span>Licence</div><div onclick="go('help',this)"><span>❓</span>Help</div></div>
 <script>
-let done=0,report=[];
+let done=0,report=[],failed=[],sims=new Set([1]);
 function go(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');
 document.querySelectorAll('.nav div').forEach(n=>n.classList.remove('on'));
-(el||document.querySelectorAll('.nav div')[['home','campaign','report'].indexOf(id)]).classList.add('on');window.scrollTo(0,0)}
+(el||document.querySelectorAll('.nav div')[['home','campaign','report','licence','help'].indexOf(id)]).classList.add('on');window.scrollTo(0,0)}
 function nums(){return document.getElementById('nums').value.split(/[^0-9]+/).map(x=>x.length>10?x.slice(-10):x).filter(x=>x.length==10)}
 function upd(){let a=nums(),u=[...new Set(a)],t=u.length,p=t?Math.round(done/t*1000)/10:0;
 stTotal.innerText=t;stDone.innerText=done;stLeft.innerText=Math.max(0,t-done);pct.innerText=p+'%';barFill.style.width=p+'%';
 progText.innerText=done+' / '+t+' miss call done';campNameHome.innerText=campName.value||'Campaign';
 campInfo.innerText=t+' number list me • Ring '+ring.value+' sec • Gap '+gap.value+' sec • Roz limit '+limit.value;
 pills.innerHTML='<span class="bdg" style="background:#123a5c;color:#7dd3fc">Kul number: '+a.length+'</span><span class="bdg" style="background:#0b3b2e;color:#34d399">Sahi (unique): '+u.length+'</span><span class="bdg" style="background:#3b2f0b;color:#fbbf24">Duplicate: '+(a.length-u.length)+'</span>'}
+function clearNums(){if(confirm('Box ke sare number delete kar du?')){document.getElementById('nums').value='';done=0;upd();alert('Sare number delete ho gaye')}}
+function searchNum(){let q=search.value.replace(/[^0-9]/g,'');searchMsg.innerText=q?(nums().some(x=>x.includes(q))?'✅ Ye number list me hai':'❌ Ye number list me nahi hai'):''}
+function copyCamp(){campName.value=campName.value+' Copy';upd();alert('Campaign copy ban gayi')}
+function retryFailed(){if(!failed.length){alert('Koi failed number nahi hai');return}document.getElementById('nums').value=failed.join('\n');failed=[];upd();go('home');alert('Failed number list me aa gaye, START dabao')}
+function toggleSim(n){sims.has(n)?sims.delete(n):sims.add(n);
+sim1.className=sims.has(1)?'blue':'';sim2.className=sims.has(2)?'blue':'';
+simMsg.innerText=sims.size==2?'Dono SIM chalu: pehli call SIM 1 se, dusri SIM 2 se, teesri SIM 1 se, bari-bari chalega':sims.size==1?'Ek SIM select hai: saari call SIM '+[...sims][0]+' se jayegi':'Koi SIM select nahi hai'}
+function onSims(a,b){if(a)sim1.innerText='📶 SIM 1 '+a;if(b)sim2.innerText='📶 SIM 2 '+b;else sim2.style.display='none'}
 function resetProg(){done=0;upd()}
 function addNumbers(s){let t=document.getElementById('nums');t.value=(t.value?t.value+'\n':'')+s;upd();go('campaign');alert('Number add ho gaye: '+nums().length)}
 function dedupe(){document.getElementById('nums').value=[...new Set(nums())].join('\n');upd();alert('Duplicate saaf ho gaye')}
@@ -108,8 +134,15 @@ function blacklist(){let b=prompt('Blacklist number dalo');if(!b)return;let a=JS
 localStorage.setItem('black',JSON.stringify(a));document.getElementById('nums').value=nums().filter(x=>!a.includes(x)).join('\n');upd();alert('Blacklist me dal gaya')}
 document.getElementById('file').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>addNumbers(r.result);r.readAsText(f)};
 function startCalls(){let a=[...new Set(nums())];if(!a.length){alert('Pehle Campaign me number dalo');go('campaign');return}
-done=0;upd();Android.startCalls(a.join(','),parseInt(ring.value)||5,parseInt(gap.value)||3)}
-function onProgress(n,msg,d){done=d;upd();let line='✅ +91 '+n+' — '+msg;report.push(line);
+if(localStorage.getItem('licOk')!='1'){alert('Pehle Licence activate karo');go('licence');return}
+if(!sims.size){alert('Pehle SIM chuno');go('campaign');return}let h=new Date().getHours();if(h<10||h>=20){if(!confirm('Call ka time subah 10 se raat 8 hai. Phir bhi chalau?'))return}done=0;upd();Android.startCalls(a.join(','),parseInt(ring.value)||5,parseInt(gap.value)||3,sims.size==2?3:[...sims][0])}
+function onProgress(n,msg,d){done=d;upd();if(msg.startsWith('Fail'))failed.push(n);let line=(msg.startsWith('Fail')?'❌':'✅')+' +91 '+n+' — '+msg+' <button style="width:auto;padding:8px 14px;border-radius:18px;background:#25D366;border:0" onclick="Android.openUrl(\'https://wa.me/91'+n+'\')">WhatsApp</button>';report.push(line);
 live.innerHTML=line+'<br>'+(live.innerText.includes('Abhi')?'':live.innerHTML);live2.innerHTML=live.innerHTML}
-upd();
+function checkLic(){licMsg.innerText='Check ho raha hai...';localStorage.setItem('myMobile',myMobile.value);localStorage.setItem('myKey',myKey.value);
+Android.checkLicence(myKey.value.trim(),myMobile.value.trim())}
+function onLicence(ok,msg){licMsg.innerText=msg;localStorage.setItem('licOk',ok?'1':'0');
+licPill.innerText=ok?'● '+msg:'● Licence Band / Check Karo';if(ok)go('home')}
+myMobile.value=localStorage.getItem('myMobile')||'';myKey.value=localStorage.getItem('myKey')||'';
+document.getElementById('nums').value=localStorage.getItem('saved')||'';
+if(localStorage.getItem('licOk')=='1')licPill.innerText='● Licence Active';upd();setTimeout(()=>splash.style.display='none',1800);Android.getSims();
 </script></body></html>

@@ -1,7 +1,7 @@
 
 package com.adv.misscall;
 import android.app.*; import android.content.*; import android.database.Cursor; import android.net.Uri; import android.os.*;
-import android.provider.ContactsContract; import android.telecom.TelecomManager; import android.webkit.*; import android.widget.Toast;
+import android.provider.ContactsContract; import android.telecom.PhoneAccountHandle; import android.telecom.TelecomManager; import android.webkit.*; import android.widget.Toast;
 import org.json.*; import java.io.*; import java.net.*; import java.util.*;
 public class MainActivity extends Activity{
  WebView web; volatile boolean running=false,paused=false; ValueCallback<Uri[]> fileCb;
@@ -26,19 +26,27 @@ public class MainActivity extends Activity{
      new String[]{ContactsContract.CommonDataKinds.Phone.NUMBER},null,null,null);
     if(c!=null){while(c.moveToNext()){String n=c.getString(0).replaceAll("[^0-9]","");if(n.length()>10)n=n.substring(n.length()-10);if(n.length()==10)set.add(n);}c.close();}
     String joined=String.join("\\n",set);js("addNumbers('"+joined+"')");}).start();});}
+  @JavascriptInterface public void openUrl(String u){runOnUiThread(()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(u)));}catch(Exception e){toast("Khul nahi paya");}});}
+  @JavascriptInterface public void getSims(){try{android.telephony.SubscriptionManager sm=(android.telephony.SubscriptionManager)getSystemService(TELEPHONY_SUBSCRIPTION_SERVICE);
+   java.util.List<android.telephony.SubscriptionInfo> l=sm.getActiveSubscriptionInfoList();
+   String a=l.size()>0?String.valueOf(l.get(0).getCarrierName()):"",b=l.size()>1?String.valueOf(l.get(1).getCarrierName()):"";
+   js("onSims('"+a.replace("'","")+"','"+b.replace("'","")+"')");}catch(Exception e){}}
   @JavascriptInterface public void shareText(String t){runOnUiThread(()->{Intent i=new Intent(Intent.ACTION_SEND);i.setType("text/plain");
    i.putExtra(Intent.EXTRA_TEXT,t);startActivity(Intent.createChooser(i,"Report bhejo"));});}
   @JavascriptInterface public void pauseCalls(){paused=!paused;toast(paused?"Pause ho gaya":"Phir chalu ho gaya");}
   @JavascriptInterface public void stopCalls(){running=false;paused=false;endCall();toast("Band ho gaya");}
-  @JavascriptInterface public void startCalls(String csv,int ring,int gap){
+  @JavascriptInterface public void startCalls(String csv,int ring,int gap,int simMode){
    if(checkSelfPermission("android.permission.CALL_PHONE")!=0){runOnUiThread(()->requestPermissions(new String[]{"android.permission.CALL_PHONE"},3));toast("Call permission Allow karo");return;}
    if(running){toast("Pehle se chal raha hai");return;}running=true;paused=false;
    new Thread(()->{String[] arr=csv.split(",");int done=0;
-    for(String n:arr){if(!running)break;while(paused&&running){try{Thread.sleep(500);}catch(Exception e){}}
+    int idx=0;for(String n:arr){idx++;if(!running)break;while(paused&&running){try{Thread.sleep(500);}catch(Exception e){}}
      if(!running)break;
-     try{Intent i=new Intent(Intent.ACTION_CALL,Uri.parse("tel:"+n));i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);startActivity(i);
+     try{Intent i=new Intent(Intent.ACTION_CALL,Uri.parse("tel:"+n));i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      try{TelecomManager tm=(TelecomManager)getSystemService(TELECOM_SERVICE);java.util.List<PhoneAccountHandle> acc=tm.getCallCapablePhoneAccounts();
+       int want=simMode==3?(idx%2==1?0:1):simMode-1;if(want<acc.size())i.putExtra(TelecomManager.EXTRA_PHONE_ACCOUNT_HANDLE,acc.get(want));}catch(Exception e){}
+      startActivity(i);
       Thread.sleep(Math.max(2,ring)*1000L);endCall();done++;
-      js("onProgress('"+n+"','Miss call done',"+done+")");
+      js("onProgress('"+n+"','Miss call done SIM "+(simMode==3?(idx%2==1?1:2):simMode)+"',"+done+")");
       Thread.sleep(Math.max(1,gap)*1000L);
      }catch(Exception e){done++;js("onProgress('"+n+"','Fail: "+e.getMessage()+"',"+done+")");}}
     running=false;toast("Ho gaya, total "+done+" miss call");}).start();}

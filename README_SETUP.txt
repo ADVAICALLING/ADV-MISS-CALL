@@ -1,6 +1,3 @@
-CUSTOMER CHECK APK - BINA LICENCE
-1. GitHub par Customer wali repository kholo
-2. Add file > Upload files, zip extract karke andar ki saari file upload karo, Commit changes
-3. Actions > Build APK > Run workflow, hara tick par APK download karo
-4. Purana app delete karke naya install karo, saari permission Allow karo
-Licence/Key wala page nahi hai. Seedha Home khulega, number dalo, START dabao.
+CUSTOMER FINAL V1 - SAVE UI
+GitHub Customer repository > Add file > Upload files > zip extract karke saari file upload > Commit changes > Actions > Build APK > Run workflow > hara tick par APK download > purana app delete karke install, saari permission Allow.
+Logo mobile screen + install time + app andar dikhega. SIM 1/SIM 2/dono bari-bari, Sare Number Delete, Licence Admin se band-chalu.
