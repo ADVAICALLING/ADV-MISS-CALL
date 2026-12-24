@@ -133,7 +133,7 @@ function loadList(){document.getElementById('nums').value=localStorage.getItem('
 function blacklist(){let b=prompt('Blacklist number dalo');if(!b)return;let a=JSON.parse(localStorage.getItem('black')||'[]');a.push(b.slice(-10));
 localStorage.setItem('black',JSON.stringify(a));document.getElementById('nums').value=nums().filter(x=>!a.includes(x)).join('\n');upd();alert('Blacklist me dal gaya')}
 document.getElementById('file').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>addNumbers(r.result);r.readAsText(f)};
-function startCalls(){let a=[...new Set(nums())];if(!a.length){alert('Pehle Campaign me number dalo');go('campaign');return}
+function startCalls(){if(localStorage.getItem('licOk')!='1'){alert('Licence active nahi hai. Pehle Licence screen par check karo');go('licence');autoCheck();return}let a=[...new Set(nums())];if(!a.length){alert('Pehle Campaign me number dalo');go('campaign');return}
 if(localStorage.getItem('licOk')!='1'){alert('Pehle Licence activate karo');go('licence');return}
 if(!sims.size){alert('Pehle SIM chuno');go('campaign');return}let h=new Date().getHours();if(h<10||h>=20){if(!confirm('Call ka time subah 10 se raat 8 hai. Phir bhi chalau?'))return}done=0;upd();Android.startCalls(a.join(','),parseInt(ring.value)||5,parseInt(gap.value)||3,sims.size==2?3:[...sims][0])}
 function onProgress(n,msg,d){done=d;upd();if(msg.startsWith('Fail'))failed.push(n);let line=(msg.startsWith('Fail')?'❌':'✅')+' +91 '+n+' — '+msg+' <button style="width:auto;padding:8px 14px;border-radius:18px;background:#25D366;border:0" onclick="Android.openUrl(\'https://wa.me/91'+n+'\')">WhatsApp</button>';report.push(line);
@@ -142,8 +142,11 @@ function checkLic(){licMsg.innerText='Check ho raha hai...';localStorage.setItem
 Android.checkLicence(myKey.value.trim(),myMobile.value.trim())}
 let myDevice='';function onDevice(c){myDevice=c;devCode.innerText=c}function sendDevice(){let t='ADV Miss Call Device Lock%0AMobile: '+myMobile.value+'%0ALicence: '+myKey.value+'%0ADevice Code: '+myDevice;Android.openUrl('https://wa.me/919131743901?text='+t)}
 function onLicence(ok,msg){licMsg.innerText=msg;localStorage.setItem('licOk',ok?'1':'0');
-licPill.innerText=ok?'● '+msg:'● Licence Band / Check Karo';if(ok)go('home')}
+licPill.innerText=ok?'● '+msg:'● Licence Band / Check Karo';if(!ok)go('licence')}
 myMobile.value=localStorage.getItem('myMobile')||'';myKey.value=localStorage.getItem('myKey')||'';
 document.getElementById('nums').value=localStorage.getItem('saved')||'';
 if(localStorage.getItem('licOk')=='1')licPill.innerText='● Licence Active';upd();setTimeout(()=>splash.style.display='none',1800);Android.getSims();Android.getDeviceCode();
+function autoCheck(){if(myKey.value.trim()&&myMobile.value.trim())Android.checkLicence(myKey.value.trim(),myMobile.value.trim())}
+setTimeout(autoCheck,1500);setInterval(autoCheck,20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoCheck()});
 </script></body></html>

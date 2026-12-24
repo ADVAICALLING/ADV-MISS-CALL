@@ -56,11 +56,17 @@ public class MainActivity extends Activity{
   @JavascriptInterface public void getDeviceCode(){js("onDevice('"+deviceCode()+"')");}
   @JavascriptInterface public void checkLicence(String key,String mobile){
    new Thread(()->{try{
-    HttpURLConnection c=(HttpURLConnection)new URL("https://api.github.com/gists/"+Config.GIST_ID).openConnection();
-    c.setConnectTimeout(15000);c.setReadTimeout(15000);c.setRequestProperty("User-Agent","ADV-App");
-    BufferedReader br=new BufferedReader(new InputStreamReader(c.getInputStream()));StringBuilder sb=new StringBuilder();String l;
-    while((l=br.readLine())!=null)sb.append(l);
-    String content=new JSONObject(sb.toString()).getJSONObject("files").getJSONObject("licence.json").getString("content");
+    String content=null;
+    try{HttpURLConnection c=(HttpURLConnection)new URL("https://gist.githubusercontent.com/raw/"+Config.GIST_ID+"/licence.json?t="+System.currentTimeMillis()).openConnection();
+     c.setConnectTimeout(8000);c.setReadTimeout(8000);c.setRequestProperty("User-Agent","ADV-App");c.setUseCaches(false);
+     BufferedReader br=new BufferedReader(new InputStreamReader(c.getInputStream()));StringBuilder sb=new StringBuilder();String l;
+     while((l=br.readLine())!=null)sb.append(l);content=sb.toString();
+     if(!content.contains("customers"))content=null;}catch(Exception e2){}
+    if(content==null){HttpURLConnection c=(HttpURLConnection)new URL("https://api.github.com/gists/"+Config.GIST_ID).openConnection();
+     c.setConnectTimeout(8000);c.setReadTimeout(8000);c.setRequestProperty("User-Agent","ADV-App");
+     BufferedReader br=new BufferedReader(new InputStreamReader(c.getInputStream()));StringBuilder sb=new StringBuilder();String l;
+     while((l=br.readLine())!=null)sb.append(l);
+     content=new JSONObject(sb.toString()).getJSONObject("files").getJSONObject("licence.json").getString("content");}
     JSONArray arr=new JSONObject(content).optJSONArray("customers");boolean found=false;
     String m=mobile.replaceAll("[^0-9]","");if(m.length()>10)m=m.substring(m.length()-10);
     if(arr!=null)for(int i=0;i<arr.length();i++){JSONObject o=arr.getJSONObject(i);
