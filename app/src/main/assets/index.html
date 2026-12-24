@@ -28,7 +28,7 @@ label{color:#8fa3bf;font-weight:bold;font-size:12px;letter-spacing:.8px}
 .pick .e{width:52px;height:52px;border-radius:50%;background:#ffffff1c;display:flex;align-items:center;justify-content:center;font-size:25px;margin-bottom:10px}
 .pick.sel{background:linear-gradient(160deg,#9333ea,#db2777)}
 .bdg{display:inline-block;border-radius:18px;padding:8px 12px;margin:3px;font-weight:bold;font-size:13px}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#081426f2;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 8px 14px;text-align:center;color:#7d90ad;font-weight:bold;font-size:13px;border-top:1px solid #1b2f4f}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#081426f2;display:grid;grid-template-columns:repeat(3,1fr);padding:10px 8px 14px;text-align:center;color:#7d90ad;font-weight:bold;font-size:13px;border-top:1px solid #1b2f4f}
 .nav div{padding:7px 2px;border-radius:26px}.nav span{display:block;font-size:23px;margin-bottom:2px}
 .nav .on{color:#34d399}.nav .on span{background:linear-gradient(90deg,#2563eb,#10b981);color:#fff;border-radius:26px;padding:5px 0;margin:0 14px 4px}
 .page{display:none}.page.on{display:block}.title{font-size:34px;font-weight:900;margin:22px 0 4px}
@@ -39,12 +39,12 @@ label{color:#8fa3bf;font-weight:bold;font-size:12px;letter-spacing:.8px}
 
 <div id="home" class="page on">
 <div class="namaste">Namaste 🙏</div><div class="tag">Aaj ka campaign ek tap me chalao</div>
-<div class="pill" id="licPill">● Licence Check Karo</div>
+<div class="pill">● App Taiyaar Hai, Bina Licence</div>
 <div class="grid4">
 <div class="tile" onclick="Android.pickContacts()"><div class="e" style="background:linear-gradient(135deg,#a855f7,#ec4899)">👥</div>Contacts</div>
 <div class="tile" onclick="go('campaign')"><div class="e" style="background:linear-gradient(135deg,#f59e0b,#f97316)">📣</div>Campaign</div>
 <div class="tile" onclick="go('report')"><div class="e" style="background:linear-gradient(135deg,#2563eb,#06b6d4)">📊</div>Report</div>
-<div class="tile" onclick="go('licence')"><div class="e" style="background:linear-gradient(135deg,#10b981,#22c55e)">🔑</div>Licence</div></div>
+<div class="tile" onclick="Android.shareText(report.join('\n')||'Koi report nahi')"><div class="e" style="background:linear-gradient(135deg,#10b981,#22c55e)">⬇</div>Backup</div></div>
 <div class="grid4">
 <div class="stat"><div class="e">👥</div><b id="stTotal">0</b><span>TOTAL</span></div>
 <div class="stat"><div class="e">✅</div><b id="stDone">0</b><span>DONE</span></div>
@@ -84,22 +84,15 @@ label{color:#8fa3bf;font-weight:bold;font-size:12px;letter-spacing:.8px}
 <div class="card"><b>Live Activity</b><div id="live2" class="muted" style="margin-top:10px">Abhi koi call nahi hui</div></div>
 <button class="purple" style="margin-top:16px;padding:19px" onclick="Android.shareText(report.join('\\n')||'Koi report nahi')">⬇ Report Download / Share</button></div>
 
-<div id="licence" class="page"><div class="title">Licence</div><div class="tag">Apni licence key dalo</div>
-<div class="card"><label>APNA MOBILE NUMBER</label><input id="myMobile" placeholder="10 digit mobile number">
-<label>LICENCE KEY</label><input id="myKey" placeholder="ADV-XXXX-XXXX-XXXX">
-<button class="big" style="margin-top:4px" onclick="checkLic()">🔑 LICENCE CHECK KARO</button>
-<p class="muted" id="licMsg"></p>
-<p class="muted">Licence ke liye call karo: <b style="color:#fff">9131743901</b><br>ADV SUPER FAST ADVERTISEMENT COMPANY</p></div></div>
-
 <div class="nav"><div class="on" onclick="go('home',this)"><span>🏠</span>Home</div>
 <div onclick="go('campaign',this)"><span>📣</span>Campaign</div>
 <div onclick="go('report',this)"><span>📊</span>Report</div>
-<div onclick="go('licence',this)"><span>🔑</span>Licence</div></div>
+</div>
 <script>
 let done=0,report=[];
 function go(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');
 document.querySelectorAll('.nav div').forEach(n=>n.classList.remove('on'));
-(el||document.querySelectorAll('.nav div')[['home','campaign','report','licence'].indexOf(id)]).classList.add('on');window.scrollTo(0,0)}
+(el||document.querySelectorAll('.nav div')[['home','campaign','report'].indexOf(id)]).classList.add('on');window.scrollTo(0,0)}
 function nums(){return document.getElementById('nums').value.split(/[^0-9]+/).map(x=>x.length>10?x.slice(-10):x).filter(x=>x.length==10)}
 function upd(){let a=nums(),u=[...new Set(a)],t=u.length,p=t?Math.round(done/t*1000)/10:0;
 stTotal.innerText=t;stDone.innerText=done;stLeft.innerText=Math.max(0,t-done);pct.innerText=p+'%';barFill.style.width=p+'%';
@@ -115,15 +108,8 @@ function blacklist(){let b=prompt('Blacklist number dalo');if(!b)return;let a=JS
 localStorage.setItem('black',JSON.stringify(a));document.getElementById('nums').value=nums().filter(x=>!a.includes(x)).join('\n');upd();alert('Blacklist me dal gaya')}
 document.getElementById('file').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>addNumbers(r.result);r.readAsText(f)};
 function startCalls(){let a=[...new Set(nums())];if(!a.length){alert('Pehle Campaign me number dalo');go('campaign');return}
-if(localStorage.getItem('licOk')!='1'){alert('Pehle Licence activate karo');go('licence');return}
 done=0;upd();Android.startCalls(a.join(','),parseInt(ring.value)||5,parseInt(gap.value)||3)}
 function onProgress(n,msg,d){done=d;upd();let line='✅ +91 '+n+' — '+msg;report.push(line);
 live.innerHTML=line+'<br>'+(live.innerText.includes('Abhi')?'':live.innerHTML);live2.innerHTML=live.innerHTML}
-function checkLic(){licMsg.innerText='Check ho raha hai...';localStorage.setItem('myMobile',myMobile.value);localStorage.setItem('myKey',myKey.value);
-Android.checkLicence(myKey.value.trim(),myMobile.value.trim())}
-function onLicence(ok,msg){licMsg.innerText=msg;localStorage.setItem('licOk',ok?'1':'0');
-licPill.innerText=ok?'● '+msg:'● Licence Band / Check Karo';if(ok)go('home')}
-myMobile.value=localStorage.getItem('myMobile')||'';myKey.value=localStorage.getItem('myKey')||'';
-document.getElementById('nums').value=localStorage.getItem('saved')||'';
-if(localStorage.getItem('licOk')=='1')licPill.innerText='● Licence Active';upd();
+upd();
 </script></body></html>
