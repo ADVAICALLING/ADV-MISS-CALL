@@ -6,7 +6,7 @@ import org.json.*; import java.io.*; import java.net.*; import java.util.*;
 public class MainActivity extends Activity{
  WebView web; volatile boolean running=false,paused=false; ValueCallback<Uri[]> fileCb;
  protected void onCreate(Bundle b){super.onCreate(b);
-  String[] perms={"android.permission.CALL_PHONE","android.permission.READ_CONTACTS","android.permission.ANSWER_PHONE_CALLS","android.permission.READ_PHONE_STATE"};
+  String[] perms={"android.permission.CALL_PHONE","android.permission.READ_CONTACTS","android.permission.ANSWER_PHONE_CALLS","android.permission.READ_PHONE_STATE","android.permission.POST_NOTIFICATIONS"};
   requestPermissions(perms,1);
   web=new WebView(this);web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);
   web.addJavascriptInterface(new Bridge(),"Android");
@@ -54,6 +54,13 @@ public class MainActivity extends Activity{
  java.security.MessageDigest md=java.security.MessageDigest.getInstance("SHA-256");byte[] x=md.digest(("ADV"+id).getBytes("UTF-8"));
  StringBuilder s=new StringBuilder();for(int i=0;i<6;i++)s.append(String.format("%02X",x[i]));return s.toString();}catch(Exception e){return "UNKNOWN";}}
   @JavascriptInterface public void getDeviceCode(){js("onDevice('"+deviceCode()+"')");}
+  @JavascriptInterface public void showNotification(String text){runOnUiThread(()->{try{
+   android.app.NotificationManager nm=(android.app.NotificationManager)getSystemService(NOTIFICATION_SERVICE);
+   if(Build.VERSION.SDK_INT>=26)nm.createNotificationChannel(new android.app.NotificationChannel("adv","ADV Miss Call",android.app.NotificationManager.IMPORTANCE_HIGH));
+   android.app.Notification.Builder b=Build.VERSION.SDK_INT>=26?new android.app.Notification.Builder(this,"adv"):new android.app.Notification.Builder(this);
+   b.setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle("ADV MISS CALL").setContentText(text)
+    .setStyle(new android.app.Notification.BigTextStyle().bigText(text)).setAutoCancel(true);
+   nm.notify((int)(System.currentTimeMillis()%100000),b.build());}catch(Exception e){}});}
   @JavascriptInterface public void checkLicence(String key,String mobile){
    new Thread(()->{try{
     String content=null;
@@ -67,7 +74,8 @@ public class MainActivity extends Activity{
      BufferedReader br=new BufferedReader(new InputStreamReader(c.getInputStream()));StringBuilder sb=new StringBuilder();String l;
      while((l=br.readLine())!=null)sb.append(l);
      content=new JSONObject(sb.toString()).getJSONObject("files").getJSONObject("licence.json").getString("content");}
-    JSONArray arr=new JSONObject(content).optJSONArray("customers");boolean found=false;
+    JSONObject root=new JSONObject(content);JSONArray arr=root.optJSONArray("customers");
+    JSONObject nt=root.optJSONObject("notice");if(nt!=null&&nt.optLong("id")>0)js("onNotice("+nt.optLong("id")+",'"+nt.optString("text").replace("\\","\\\\").replace("'","\\'")+"')");boolean found=false;
     String m=mobile.replaceAll("[^0-9]","");if(m.length()>10)m=m.substring(m.length()-10);
     if(arr!=null)for(int i=0;i<arr.length();i++){JSONObject o=arr.getJSONObject(i);
      String om=new String(android.util.Base64.decode(o.optString("mobile"),0));

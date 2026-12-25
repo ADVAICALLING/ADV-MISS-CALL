@@ -35,6 +35,7 @@ label{color:#8fa3bf;font-weight:bold;font-size:12px;letter-spacing:.8px}
 .switch{float:right;width:60px;height:34px;border-radius:20px;background:#10b981;position:relative}.switch:after{content:'';position:absolute;right:4px;top:4px;width:26px;height:26px;background:#fff;border-radius:50%}
 </style></head><body>
 <div id="splash" style="position:fixed;inset:0;background:linear-gradient(180deg,#0a1e3d,#060d1a);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="logo" style="width:120px;height:120px;font-size:34px;font-weight:900">ADV</div><div style="font-size:26px;font-weight:900;margin-top:16px">ADV MISS CALL</div><div class="sub">ADV SUPER FAST ADVERTISEMENT COMPANY</div></div>
+<div id="noticeBar" style="display:none;background:linear-gradient(90deg,#f59e0b,#f97316);border-radius:20px;padding:16px;margin-bottom:14px;font-weight:bold"></div>
 <div class="head"><div class="logo" style="font-size:17px;font-weight:900">ADV</div><div><h1>ADV BULK MISS CALL</h1><div class="sub">ADV SUPER FAST ADVERTISEMENT COMPANY</div></div>
 <div class="ic"><div>⚙️</div><div>🔔<i class="dot"></i></div></div></div>
 
@@ -141,6 +142,7 @@ live.innerHTML=line+'<br>'+(live.innerText.includes('Abhi')?'':live.innerHTML);l
 function checkLic(){licMsg.innerText='Check ho raha hai...';localStorage.setItem('myMobile',myMobile.value);localStorage.setItem('myKey',myKey.value);
 Android.checkLicence(myKey.value.trim(),myMobile.value.trim())}
 let myDevice='';function onDevice(c){myDevice=c;devCode.innerText=c}function sendDevice(){let t='ADV Miss Call Device Lock%0AMobile: '+myMobile.value+'%0ALicence: '+myKey.value+'%0ADevice Code: '+myDevice;Android.openUrl('https://wa.me/919131743901?text='+t)}
+function onNotice(id,text){if(String(id)==localStorage.getItem('noticeId'))return;localStorage.setItem('noticeId',id);noticeBar.innerText='🔔 '+text;noticeBar.style.display='block';Android.showNotification(text)}
 function onLicence(ok,msg){licMsg.innerText=msg;localStorage.setItem('licOk',ok?'1':'0');
 licPill.innerText=ok?'● '+msg:'● Licence Band / Check Karo';if(!ok)go('licence')}
 myMobile.value=localStorage.getItem('myMobile')||'';myKey.value=localStorage.getItem('myKey')||'';
