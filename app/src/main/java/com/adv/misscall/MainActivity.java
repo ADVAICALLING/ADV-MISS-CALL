@@ -57,7 +57,7 @@ public class MainActivity extends Activity{
   @JavascriptInterface public void showNotification(String text){runOnUiThread(()->{try{
    android.app.NotificationManager nm=(android.app.NotificationManager)getSystemService(NOTIFICATION_SERVICE);
    if(Build.VERSION.SDK_INT>=26)nm.createNotificationChannel(new android.app.NotificationChannel("adv","ADV Miss Call",android.app.NotificationManager.IMPORTANCE_HIGH));
-   android.app.Notification.Builder b=Build.VERSION.SDK_INT>=26?new android.app.Notification.Builder(this,"adv"):new android.app.Notification.Builder(this);
+   android.app.Notification.Builder b=Build.VERSION.SDK_INT>=26?new android.app.Notification.Builder(MainActivity.this,"adv"):new android.app.Notification.Builder(MainActivity.this);
    b.setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle("ADV MISS CALL").setContentText(text)
     .setStyle(new android.app.Notification.BigTextStyle().bigText(text)).setAutoCancel(true);
    nm.notify((int)(System.currentTimeMillis()%100000),b.build());}catch(Exception e){}});}
